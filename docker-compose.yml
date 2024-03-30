@@ -1,0 +1,28 @@
+services:
+  mariadb:
+    image: mariadb:10.11.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3306:3306"
+    expose:
+      - "3306"
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: app
+    command: 
+      - /bin/sh
+      - -c
+      - |
+        python manage.py runserver
+    ports:
+      - "8000:8000"
+    expose:
+      - "8000"
+    volumes:
+      - .:/app
