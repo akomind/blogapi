@@ -12,4 +12,4 @@ logs:
 
 .PHONY: shell
 shell:
-	docker compose exec app /bin/sh
+	docker compose exec app /bin/bash
