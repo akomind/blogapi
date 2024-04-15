@@ -8,13 +8,40 @@ from blog.models import Category, Blog, Author, Post, Media
 
 from django.core.files.base import ContentFile
 from django.core.files.temp import NamedTemporaryFile
+from blog.models import Media
+
 
 def generate_image(prompt):
+    print(f"Generating image for prompt: {prompt}")
+    prompt = f"""
+    {prompt}
+    """
+
+    prompt = prompt.strip()
     response = openai.images.generate(
-        model="dall-e-3", prompt=prompt, size="1024x1024", quality="standard", n=1
+        model="dall-e-3",
+        prompt=prompt,
+        size="1024x1024",
+        quality="standard",
+        n=1,
     )
 
     return response.data[0].url
+
+
+def parse_media_bbcode(html):
+    # Find all media bbcode tags
+    matches = re.findall(r"\[media\](.*?)\[/media\]", html)
+
+    # Replace all media bbcode tags with image tags
+    for media_id in matches:
+        media_instance = Media.objects.get(id=media_id)
+        html = html.replace(
+            f"[media]{media_id}[/media]",
+            f'<div class="flex justify-center items-center m-2"><img src="{media_instance.file.url}" alt="{media_instance.alt_text}" class="w-auto h-auto max-w-full max-h-full" style="max-width:400px; max-height:400px;"></div>',
+        )
+
+    return html
 
 
 def parse_ia_image_bbcode(html, blog, title):
@@ -37,7 +64,7 @@ def parse_ia_image_bbcode(html, blog, title):
         img_temp.seek(0)
 
         media_instance = Media(
-            name=title + ' - ' + str(k),
+            name=title + " - " + str(k),
             file=ContentFile(
                 img_temp.read(),
                 name=f"{blog.domain}/{slugify(title)}-{str(k)}.jpg",
@@ -48,6 +75,9 @@ def parse_ia_image_bbcode(html, blog, title):
         media_instance.save()
 
         k += 1
-        html = html.replace(f'<ia-image>{image_description}</ia-image>', f'[media]{media_instance.id}[/media]')
+        html = html.replace(
+            f"<ia-image>{image_description}</ia-image>",
+            f"[media]{media_instance.id}[/media]",
+        )
 
     return html

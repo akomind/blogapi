@@ -13,3 +13,7 @@ logs:
 .PHONY: shell
 shell:
 	docker compose exec app /bin/bash
+
+.PHONE: generate-posts
+generate-posts:
+	docker compose exec app python manage.py generate-posts 1 3
