@@ -167,3 +167,5 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "blog.api.pagination.CustomPagination",
     "PAGE_SIZE": 10,
 }
+
+ALLOWED_HOSTS = ["*"]
