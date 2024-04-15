@@ -7,7 +7,7 @@ services:
       MYSQL_USER: app
       MYSQL_PASSWORD: app
     volumes:
-      - db_data:/var/lib/mysql
+      - ./data/mysql:/var/lib/mysql
     ports:
       - "3306:3306"
     expose:
