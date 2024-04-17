@@ -41,7 +41,7 @@ Ensure that the language and style of the titles and descriptions are consistent
 
 Create a guide of what to do in 5-10-15 days in a city you have never visited before. The guide should include a mix of tourist attractions, local cuisine, and hidden gems that are off the beaten path. The guide should be informative, engaging, and tailored to a diverse audience.
 
-Create posts only related to Cádiz.
+Create posts only related to provincia de Cádiz.
 
 Generate {batch_size} new posts for the blog, ensuring variety and relevance to the categories provided.
    """
