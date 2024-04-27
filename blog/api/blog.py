@@ -6,7 +6,14 @@ from rest_framework import routers, serializers, viewsets
 class BlogSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Blog
-        fields = ["title", "domain", "created_at", "updated_at", "description"]
+        fields = [
+            "title",
+            "domain",
+            "created_at",
+            "updated_at",
+            "description",
+            "top_menu_categories",
+        ]
 
 
 class BlogViewSet(viewsets.ModelViewSet):
