@@ -1,6 +1,5 @@
 from blog.models import Blog, Category
 from rest_framework import routers, serializers, viewsets
-from .blog import BlogSerializer
 
 
 # List all categories, update a category, delete a category, or create a new category filter by blog.
