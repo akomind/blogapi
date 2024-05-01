@@ -35,9 +35,10 @@ class Command(BaseCommand):
 
             optimize_image(tmp_file, output_file)
 
+            name_without_media = media.file.name.replace("media/", "")
             # Save optimized image
             with open(output_file, "rb") as f:
-                media.file.save(media.file.name.replace("/media", ""), f)
+                media.file.save(name_without_media, f)
 
             print(f"Before: {os.path.getsize(tmp_file)} bytes")
             print(f"After: {os.path.getsize(output_file)} bytes")
