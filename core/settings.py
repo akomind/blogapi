@@ -143,7 +143,7 @@ STORAGES = {
             "secret_key": os.getenv("AWS_S3_SECRET_ACCESS_KEY"),
             "region_name": os.getenv("AWS_S3_REGION_NAME"),
             "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL"),
-            "custom_domain": "static.esenciaviajera.es",
+            "custom_domain": os.getenv("AWS_S3_CUSTOM_DOMAIN"),
         },
     },
     "staticfiles": {
@@ -168,5 +168,5 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 10,
 }
 
-ALLOWED_HOSTS = ["api.esenciaviajera.es"]
+ALLOWED_HOSTS = ["api.esenciaviajera.es", "localhost"]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

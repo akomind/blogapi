@@ -10,6 +10,19 @@ from django.core.files.base import ContentFile
 from django.core.files.temp import NamedTemporaryFile
 from blog.models import Media
 
+from PIL import Image
+
+
+def optimize_image(input_path, output_path, quality=80):
+    # Abrir la imagen original
+    with Image.open(input_path) as img:
+        # Convertir la imagen a formato optimizado para reducir tamaño si es posible
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+
+        # Guardar la imagen optimizada con calidad especificada
+        img.save(output_path, "JPEG", quality=quality, optimize=True)
+
 
 def generate_image(prompt):
     print(f"Generating image for prompt: {prompt}")
@@ -63,10 +76,14 @@ def parse_ia_image_bbcode(html, blog, title):
         img_temp.flush()
         img_temp.seek(0)
 
+        img_tmp_final = NamedTemporaryFile(delete=True)
+
+        optimize_image(img_temp.name, img_tmp_final.name)
+
         media_instance = Media(
             name=title + " - " + str(k),
             file=ContentFile(
-                img_temp.read(),
+                img_tmp_final.read(),
                 name=f"{blog.domain}/{slugify(title)}-{str(k)}.jpg",
             ),
             blog=blog,

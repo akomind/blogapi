@@ -16,4 +16,4 @@ shell:
 
 .PHONE: generate-posts
 generate-posts:
-	docker compose exec app python manage.py generate-posts 1 3
+	docker compose exec app python manage.py generate-posts $(filter-out $@, $(MAKECMDGOALS))

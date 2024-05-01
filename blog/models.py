@@ -10,7 +10,7 @@ class Blog(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     top_menu_categories = models.ManyToManyField(
-        "Category", related_name="top_menu_blogs"
+        "Category", related_name="top_menu_blogs", blank=True
     )
 
     class Meta:

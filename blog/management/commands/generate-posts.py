@@ -8,6 +8,7 @@ from django.utils.text import slugify
 from blog.generator.posts import generate_posts
 from blog.generator.image import generate_image, parse_ia_image_bbcode
 from django.core.files.base import ContentFile
+from blog.generator.image import optimize_image
 
 
 class Command(BaseCommand):
@@ -63,7 +64,9 @@ class Command(BaseCommand):
             for post in new_posts_obj:
                 print(f"Creating post {post['title']} for author {author.name}.")
 
-                post["body"] = parse_ia_image_bbcode(post["body"], current_blog, post["title"])
+                post["body"] = parse_ia_image_bbcode(
+                    post["body"], current_blog, post["title"]
+                )
 
                 featured_image_url = generate_image(post["featured_image_description"])
                 image = requests.get(featured_image_url)
@@ -78,10 +81,14 @@ class Command(BaseCommand):
                 img_temp.flush()
                 img_temp.seek(0)
 
+                img_temp_final = NamedTemporaryFile(delete=True)
+
+                optimize_image(img_temp.name, img_temp_final.name)
+
                 media_instance = Media(
                     name=post["title"],
                     file=ContentFile(
-                        img_temp.read(),
+                        img_temp_final.read(),
                         name=f"{current_blog.domain}/{slugify(post['title'])}.jpg",
                     ),
                     blog=current_blog,
