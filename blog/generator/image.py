@@ -21,7 +21,7 @@ def optimize_image(input_path, output_path, quality=80):
             img = img.convert("RGB")
 
         # Guardar la imagen optimizada con calidad especificada
-        img.save(output_path, "JPEG", quality=quality, optimize=True)
+        img.save(output_path, "WEBP", quality=quality, optimize=True)
 
 
 def generate_image(prompt):
@@ -84,7 +84,7 @@ def parse_ia_image_bbcode(html, blog, title):
             name=title + " - " + str(k),
             file=ContentFile(
                 img_tmp_final.read(),
-                name=f"{blog.domain}/{slugify(title)}-{str(k)}.jpg",
+                name=f"{blog.domain}/{slugify(title)}-{str(k)}.webp",
             ),
             blog=blog,
             alt_text=image_description,

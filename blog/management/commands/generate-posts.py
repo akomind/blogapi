@@ -89,7 +89,7 @@ class Command(BaseCommand):
                     name=post["title"],
                     file=ContentFile(
                         img_temp_final.read(),
-                        name=f"{current_blog.domain}/{slugify(post['title'])}.jpg",
+                        name=f"{current_blog.domain}/{slugify(post['title'])}.webp",
                     ),
                     blog=current_blog,
                     alt_text=post["featured_image_description"],

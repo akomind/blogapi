@@ -31,11 +31,14 @@ class Command(BaseCommand):
 
             print(f"Optimizing image {media.name}.")
             # Optimize image
-            output_file = f"/tmp/{media.id}.optimized.jpg"
+            output_file = f"/tmp/{media.id}.optimized.webp"
 
             optimize_image(tmp_file, output_file)
 
             name_without_media = media.file.name.replace("media/", "")
+            # change extension to webp
+            name_without_media = name_without_media.replace(".jpg", ".webp")
+
             # Save optimized image
             with open(output_file, "rb") as f:
                 media.file.save(name_without_media, f)
