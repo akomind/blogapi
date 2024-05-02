@@ -8,6 +8,18 @@ class BlogAdmin(admin.ModelAdmin):
     list_filter = ("created_at", "updated_at")
     date_hierarchy = "created_at"
 
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "top_menu_categories":
+            if request._obj_:
+                kwargs["queryset"] = Category.objects.filter(blog=request._obj_)
+            else:
+                kwargs["queryset"] = Category.objects.none()
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
+
+    def get_form(self, request, obj=None, **kwargs):
+        request._obj_ = obj
+        return super(BlogAdmin, self).get_form(request, obj, **kwargs)
+
 
 class PostAdmin(admin.ModelAdmin):
     list_display = ("title", "blog", "author", "created_at", "updated_at")
