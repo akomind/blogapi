@@ -13,14 +13,13 @@ from blog.models import Media
 from PIL import Image
 
 
-def optimize_image(input_path, output_path, quality=80):
-    # Abrir la imagen original
+def optimize_image(input_path, output_path, quality=80, width=None, height=None):
     with Image.open(input_path) as img:
-        # Convertir la imagen a formato optimizado para reducir tamaño si es posible
         if img.mode != "RGB":
             img = img.convert("RGB")
 
-        # Guardar la imagen optimizada con calidad especificada
+        if width and height:
+            img = img.resize((width, height), Image.LANCZOS)
         img.save(output_path, "WEBP", quality=quality, optimize=True)
 
 

@@ -55,7 +55,7 @@ class Category(models.Model):
 
 class Media(models.Model):
     name = models.CharField(max_length=100)
-    file = models.FileField(upload_to="media/")
+    file = models.FileField(upload_to="media/", max_length=1000)
     alt_text = models.CharField(max_length=1000, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -68,6 +68,21 @@ class Media(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class MediaAltSize(models.Model):
+    media = models.ForeignKey(Media, on_delete=models.CASCADE, related_name="alt_sizes")
+    file = models.FileField(upload_to="media/", max_length=1000)
+    alt_text = models.CharField(max_length=1000, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    size = models.CharField(max_length=100)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return self.media.name
 
 
 class Post(models.Model):
