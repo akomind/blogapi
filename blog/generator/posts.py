@@ -61,6 +61,70 @@ Generate {batch_size} new posts for the blog, ensuring variety and relevance to 
     return json.loads(response)
 
 
+def generate_supervised_post(author, post, body):
+    prompt = f"""
+    You are a supervisor tasked with reviewing a blog post written by a journalist. Below are the details of the post:
+
+    - Title: {post['title']}
+- Categories: {', '.join(post['categories'])}
+- Author Information:
+  - Name: {author.name}
+  - Bio: {author.bio}
+  - Blog Description: {author.blog.description}
+- Post Details:
+  - Description: {post['description']}
+  - Word Count: Minimum 10000 words
+  - SEO: Please adhere to SEO best practices
+  - Tone: Friendly, engaging, informative, and helpful
+  - Structure: Well-organized and reader-friendly
+  - Body:
+{body}
+
+Do not repeat the title, categories, author information, or blog description within the body of the post.
+
+For visual enhancement, include at least one image description using the following format:
+<ia-image>Description of a hyper-realistic image that emulates a high-resolution photograph, with dimensions of 1024x1024 pixels, showcasing natural lighting, accurate shadows, rich textures, and true-to-life colors.</ia-image>
+
+Your response should be formatted in HTML. Apply TailwindCSS classes for styling. Use text formatting, such as bold and italic, to enhance readability where appropriate.
+
+Please improve the post including more details, fix any language issues, and ensure it meets the blog's standards, review every section and add more information to make it more engaging and informative.
+
+Please answer in JSON format with the following structure:
+    
+    {{
+        "body": "The improved blog post body in HTML format.",
+        "changes": "A list of changes made to the original post."
+    }}
+
+Please begin with the HTML post content, excluding the body tag.
+    """
+
+    prompt = prompt.strip()
+
+    response = openai.chat.completions.create(
+        model=MODEL_FOR_POSTS,
+        messages=[{"role": "system", "content": prompt}],
+        temperature=0.8,
+    )
+
+    response = response.choices[0].message.content
+
+    if "```html" in response:
+        response = response.split("```html")[1].strip()
+        response = response.split("```")[0].strip()
+
+    if "```json" in response:
+        response = response.split("```json")[1].strip()
+        response = response.split("```")[0].strip()
+
+    # parse JSON
+    response = json.loads(response)
+
+    print(response["changes"])
+
+    return response["body"]
+
+
 def generate_posts(posts, author, categories, batch_size=1):
     categories_tree = build_category_tree(categories)
     post_list = build_post_list(posts)
@@ -111,6 +175,8 @@ Please begin with the HTML post content, excluding the body tag.
         if "```html" in response:
             response = response.split("```html")[1].strip()
             response = response.split("```")[0].strip()
+
+        response = generate_supervised_post(author, post, response)
 
         posts += [
             {
