@@ -31,7 +31,7 @@ class MediaViewSet(viewsets.ModelViewSet):
     def create_alt_size(self, request, pk=None, blogid=None):
         # Get token from query args
         token = request.query_params.get("token", None)
-        if token != "1234":
+        if token != "eifeefeo9Yiefoojeikaexei8mev7eil":
             return Response(
                 {"error": "Invalid token"}, status=status.HTTP_401_UNAUTHORIZED
             )
